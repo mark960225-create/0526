@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediaPipe 表情辨識</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <h1>MediaPipe 表情辨識</h1>
+      <p>允許使用者開啟相機後，自動辨識笑臉/驚訝等表情，並使用語音回饋。</p>
+    </header>
+
+    <div class="video-panel">
+      <video id="input_video" autoplay playsinline muted></video>
+      <canvas id="output_canvas"></canvas>
+    </div>
+
+    <div class="controls">
+      <button id="start_button">啟動攝影機</button>
+      <button id="stop_button" disabled>停止</button>
+      <div class="status" id="status_text">狀態：尚未啟動</div>
+    </div>
+
+    <div class="feedback">
+      <h2>語音提示內容</h2>
+      <div id="feedback_text">請按「啟動攝影機」，並允許瀏覽器存取相機。</div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
